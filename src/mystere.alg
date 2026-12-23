@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="" courant="AFFICHER &quot;Trop grand&quot;"/>
+    <description texte="" courant="AFFICHER &quot;Gagné !&quot;"/>
     <extension extnom="inactif"/>
     <fonction fctetat="inactif" fctcode=""/>
     <F2 F2lignes="" F2etat="inactif" F2para="" F2defaut=""/>
@@ -13,26 +13,26 @@
     </item>
     <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
         <item algoitem="secret PREND_LA_VALEUR ALGOBOX_ALEA_ENT(1,100)" code="5#secret#ALGOBOX_ALEA_ENT(1,100)#pasliste"/>
-        <item algoitem="LIRE essai" code="2#essai#pasliste"/>
-        <item algoitem="SI ((essai==secret)) ALORS" code="6#(essai==secret)">
-            <item algoitem="DEBUT_SI" code="7#debutsi"/>
-            <item algoitem="AFFICHER &quot;Gagné !&quot;" code="4#Gagné !#1"/>
-            <item algoitem="FIN_SI" code="8#finsi"/>
-            <item algoitem="SINON" code="9#sinon">
-                <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
-                <item algoitem="SI (essai&lt;secret) ALORS" code="6#essai&lt;secret">
-                    <item algoitem="DEBUT_SI" code="7#debutsi"/>
-                    <item algoitem="AFFICHER &quot;Trop petit&quot;" code="4#Trop petit#1"/>
-                    <item algoitem="FIN_SI" code="8#finsi"/>
-                    <item algoitem="SINON" code="9#sinon">
-                        <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
-                        <item algoitem="AFFICHER &quot;Trop grand&quot;" code="4#Trop grand#1"/>
-                        <item algoitem="FIN_SINON" code="11#finsinon"/>
+        <item algoitem="TANT_QUE (essai !=secret) FAIRE" code="15#essai !=secret">
+            <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
+            <item algoitem="LIRE essai" code="2#essai#pasliste"/>
+            <item algoitem="SI (essai&lt;secret) ALORS" code="6#essai&lt;secret">
+                <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                <item algoitem="AFFICHER &quot;trop petit&quot;" code="4#trop petit#0"/>
+                <item algoitem="FIN_SI" code="8#finsi"/>
+                <item algoitem="SINON" code="9#sinon">
+                    <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
+                    <item algoitem="SI (essai>secret) ALORS" code="6#essai>secret">
+                        <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                        <item algoitem="AFFICHER &quot;trop grand&quot;" code="4#trop grand#0"/>
+                        <item algoitem="FIN_SI" code="8#finsi"/>
                     </item>
+                    <item algoitem="FIN_SINON" code="11#finsinon"/>
                 </item>
-                <item algoitem="FIN_SINON" code="11#finsinon"/>
             </item>
+            <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
         </item>
+        <item algoitem="AFFICHER &quot;Gagné !&quot;" code="4#Gagné !#0"/>
     </item>
     <item algoitem="FIN_ALGORITHME" code="102#finalgo"/>
 </Algo>
