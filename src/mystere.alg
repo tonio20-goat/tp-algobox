@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="" courant="AFFICHER &quot;Perdu !&quot;"/>
+    <description texte="" courant="AFFICHER &quot;Trop grand&quot;"/>
     <extension extnom="inactif"/>
     <fonction fctetat="inactif" fctcode=""/>
     <F2 F2lignes="" F2etat="inactif" F2para="" F2defaut=""/>
@@ -20,7 +20,16 @@
             <item algoitem="FIN_SI" code="8#finsi"/>
             <item algoitem="SINON" code="9#sinon">
                 <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
-                <item algoitem="AFFICHER &quot;Perdu !&quot;" code="4#Perdu !#1"/>
+                <item algoitem="SI (essai&lt;secret) ALORS" code="6#essai&lt;secret">
+                    <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                    <item algoitem="AFFICHER &quot;Trop petit&quot;" code="4#Trop petit#1"/>
+                    <item algoitem="FIN_SI" code="8#finsi"/>
+                    <item algoitem="SINON" code="9#sinon">
+                        <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
+                        <item algoitem="AFFICHER &quot;Trop grand&quot;" code="4#Trop grand#1"/>
+                        <item algoitem="FIN_SINON" code="11#finsinon"/>
+                    </item>
+                </item>
                 <item algoitem="FIN_SINON" code="11#finsinon"/>
             </item>
         </item>
